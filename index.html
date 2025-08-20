@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dra. Jéssica Quintas - Advogada</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚖️</text></svg>">
+    <style>
+        :root {
+            --bg-primary: #ffffffff;
+            --text-primary: #060606;
+            --dark-blue: #1a237e;
+            --gold: #d4af37;
+            --gradient: linear-gradient(90deg, var(--dark-blue), rgba(26, 35, 126, 0.8));
+            --tap-highlight: rgba(26, 35, 126, 0.2);
+            --card-bg: rgba(245, 245, 245, 0.9);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --footer-border: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --text-primary: #ffffff;
+            --card-bg: rgba(30, 30, 40, 0.9);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --footer-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            -webkit-tap-highlight-color: var(--tap-highlight);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            touch-action: manipulation;
+        }
+        
+        header {
+            background: var(--bg-primary);
+            padding: 1.5rem 0;
+            text-align: center;
+            border-bottom: 2px solid transparent;
+            border-image: var(--gradient);
+            border-image-slice: 1;
+            position: relative;
+        }
+        
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(26, 35, 126, 0.3);
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--dark-blue);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+        }
+        
+        .profile-upload {
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: var(--dark-blue);
+            cursor: pointer;
+        }
+        
+        .hero {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1.5rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 2.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+            color: var(--dark-blue);
+        }
+        
+        .hero h2 {
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            color: var(--gold);
+        }
+        
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+        }
+        
+        .specialties {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .specialty {
+            background: var(--card-bg);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border-color);
+        }
+        
+        .contact-section {
+            width: 100%;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+        
+        .contact-title {
+            font-size: clamp(1.3rem, 4vw, 1.5rem);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+            color: var(--dark-blue);
+        }
+        
+        .contact-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--gradient);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .contact-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+            position: relative;
+            cursor: pointer;
+            -webkit-user-select: none;
+            user-select: none;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        
+        .contact-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: inherit;
+        }
+        
+        .contact-card:active {
+            transform: scale(0.98);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--dark-blue);
+            box-shadow: 0 10px 20px rgba(26, 35, 126, 0.2);
+        }
+        
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--dark-blue);
+        }
+        
+        .contact-name {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .contact-info {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-cta {
+            display: inline-block;
+            margin-top: 0.5rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--dark-blue);
+            padding-bottom: 2px;
+            font-size: 0.9rem;
+        }
+        
+        .map-container {
+            width: 100%;
+            margin: 2rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--footer-border);
+        }
+        
+        .dev-contact {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        
+        a {
+            color: var(--dark-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        /* Melhorias para mobile */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem 0;
+            }
+            
+            .theme-toggle {
+                top: 0.5rem;
+                right: 0.5rem;
+                width: 35px;
+                height: 35px;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .hero {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                margin-bottom: 1rem;
+            }
+            
+            .hero p {
+                margin-bottom: 1.5rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            
+            .contact-card {
+                padding: 1.2rem;
+            }
+            
+            .contact-icon {
+                font-size: 1.8rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .contact-name {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info {
+                font-size: 0.9rem;
+            }
+            
+            .map-container iframe {
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-image {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .contact-card {
+                padding: 1rem;
+            }
+            
+            .map-container iframe {
+                height: 200px;
+            }
+            
+            .specialty {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="theme-toggle" id="theme-toggle">
+            <i class="fas fa-moon"></i>
+        </div>
+        
+        <div class="profile-container">
+            <img id="profile-image" src="JéssicaLogo.webp" 
+                 alt="Dra. Jéssica Quintas" class="profile-image">
+             
+            <input type="file" id="image-upload" accept="image/*" class="hidden">
+        </div>
+    </header>
+    
+    <section class="hero">
+        <h1>Dra. Jéssica Quintas</h1>
+        <h2>Advogada</h2>
+        
+        <p>Defendendo seus direitos com ética e compromisso. Pós-graduada em Direito Administrativo com atuação nas áreas Consumerista, Cível, Família e Imobiliário.</p>
+        
+        <div class="specialties">
+            <div class="specialty">⚖️ Direito do Consumidor</div>
+            <div class="specialty">📝 Direito Cível</div>
+            <div class="specialty">👨‍👩‍👧‍👦 Direito de Família</div>
+            <div class="specialty">🏢 Direito Imobiliário</div>
+        </div>
+        
+        <div class="contact-section">
+            <h2 class="contact-title">Entre em contato</h2>
+            
+            <div class="contact-grid">
+                <a href="https://api.whatsapp.com/send?phone=5513996445145&text=Olá Dra. Jéssica, gostaria de agendar uma consulta para assessoria jurídica." class="contact-card" target="_blank" rel="noopener">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="contact-name">WhatsApp</h3>
+                    <p class="contact-info">+55 13 99644-5145</p>
+                    <span class="contact-cta">Enviar mensagem</span>
+                </a>
+                
+                <a href="https://www.instagram.com/jessicabquintas" class="contact-card" target="_blank" rel="noopener">
+                    <div class="contact-icon">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                    <h3 class="contact-name">Instagram</h3>
+                    <p class="contact-info">@jessicabquintas</p>
+                    <span class="contact-cta">Seguir</span>
+                </a>
+                
+                <a href="mailto:contato@jessicaquintas.com.br" class="contact-card" rel="noopener">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="contact-name">E-mail</h3>
+                    <p class="contact-info">contato@jessicaquintas.com.br</p>
+                    <span class="contact-cta">Enviar e-mail</span>
+                </a>
+            </div>
+
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d227.47137580602273!2d-46.79467622362481!3d-24.187789684258064!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1755728695708!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <p>© <span id="current-year"></span> Dra. Jéssica Quintas - Advogada. Todos os direitos reservados.</p>
+        <p class="dev-contact">OAB/SP 525.454</p>
+    </footer>
+
+    <script>
+        // Atualiza o ano automaticamente
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Sistema de tema claro/escuro
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+        
+        // Verificar se há uma preferência salva ou usar a preferência do sistema
+        const currentTheme = localStorage.getItem('theme') || (prefersDarkScheme.matches ? 'dark' : 'light');
+        
+        // Aplicar o tema salvo
+        if (currentTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        // Alternar entre temas
+        themeToggle.addEventListener('click', () => {
+            let theme = 'light';
+            if (!document.documentElement.getAttribute('data-theme')) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                theme = 'dark';
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+            
+            localStorage.setItem('theme', theme);
+        });
+        
+        // Upload de imagem de perfil
+        const imageUpload = document.getElementById('image-upload');
+        const profileImage = document.getElementById('profile-image');
+        
+        imageUpload.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImage.src = e.target.result;
+                    localStorage.setItem('profileImage', e.target.result);
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+        
+        // Carregar imagem salva se existir
+        const savedImage = localStorage.getItem('profileImage');
+        if (savedImage) {
+            profileImage.src = savedImage;
+        }
+        
+        // Melhoria para feedback tátil em mobile
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('touchstart', function() {
+                this.classList.add('active');
+            }, false);
+            
+            card.addEventListener('touchend', function() {
+                this.classList.remove('active');
+            }, false);
+        });
+    </script>
+</body>
+</html>
